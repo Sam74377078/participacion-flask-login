@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="mb-4">
+    Nueva Cita
+</h1>
+
+<form method="POST">
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Fecha
+        </label>
+
+        <input
+            type="date"
+            name="fecha"
+            class="form-control"
+            required
+        >
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Hora
+        </label>
+
+        <input
+            type="time"
+            name="hora"
+            class="form-control"
+            required
+        >
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Médico
+        </label>
+
+        <select
+            name="medico_id"
+            class="form-control"
+            required
+        >
+
+            {% for medico in medicos %}
+
+            <option value="{{ medico.id }}">
+                {{ medico.nombre }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Paciente
+        </label>
+
+        <select
+            name="paciente_id"
+            class="form-control"
+            required
+        >
+
+            {% for paciente in pacientes %}
+
+            <option value="{{ paciente.id }}">
+                {{ paciente.nombre }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+    <button class="btn btn-success">
+        Guardar
+    </button>
+
+</form>
+
+{% endblock %}
